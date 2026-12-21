@@ -100,7 +100,7 @@
           ${nextT ? `<li style="--c:${KINDS.next.color}"><span class="w">${esc(nextT.when)}</span><span class="t">${esc(nextT.title)}</span></li>` : ""}
           ${recent.map((t) => `<li style="--c:${(KINDS[t.kind] || KINDS.work).color}"><span class="w">${esc(t.when.split("—")[0].trim())}</span><span class="t">${esc(t.title)}</span></li>`).join("")}
         </ul>
-        <p class="card-sub" style="margin-top:12px">${timeline.length} chapters, from 2018 to what's next.</p>
+        <p class="card-sub" style="margin-top:12px">${timeline.length} chapters, from 2020 to what's next.</p>
       </a>
 
       <a href="#/projects" class="card navcard c-projects rise" ${r()}>

@@ -28,7 +28,7 @@ window.PORTFOLIO = {
     email: "atharvanagare123@gmail.com",
     links: {
       github: "https://github.com/atharva240602",
-      linkedin: "",    // e.g. "https://www.linkedin.com/in/your-handle". Blank = hidden.
+      linkedin: "https://www.linkedin.com/in/atharva-nagare-109028210/",    // Blank = hidden.
     },
     now: {
       text: "Software Engineer at Principal Financial Group",
@@ -54,7 +54,7 @@ window.PORTFOLIO = {
       "Software engineer with 2.5+ years building production financial systems at Principal Financial Group: serverless AWS, Snowflake and secure data pipelines for asset management. Applying to graduate study in finance, financial engineering and computer science.",
     education: [
       { when: "2020 — 2024", title: "B.E. Information Technology", org: "Pune Institute of Computer Technology (SPPU)", note: "CGPA 8.38 · O grades in Engineering Mathematics I & II" },
-      { when: "2018", title: "Higher Secondary (12th)", org: "Maharashtra State Board", note: "88.62% · MHT-CET state rank 253 of ~176,000" },
+      { when: "2018 — 2020", title: "Higher Secondary (12th)", org: "Maharashtra State Board", note: "88.62% · MHT-CET state rank 253 of ~176,000" },
     ],
   },
 
@@ -86,8 +86,8 @@ window.PORTFOLIO = {
      ------------------------------------------------------------------ */
   timeline: [
     {
-      date: "2018-06",
-      when: "2018",
+      date: "2020-06",
+      when: "2020",
       kind: "award",
       title: "Rank 253 of ~176,000",
       org: "Maharashtra engineering entrance (MHT-CET)",
@@ -115,13 +115,13 @@ window.PORTFOLIO = {
     },
     {
       date: "2021-01",
-      when: "2021 — 2024",
+      when: "2 years",
       kind: "life",
       title: "Student Coordinator, INC Tech Fest",
       org: "PICT · national-level student tech fest",
       mission: "Lead people under pressure, then automate what broke.",
       points: [
-        "Helped coordinate the fest for three consecutive years, across participants, judges and exhibition logistics.",
+        "Helped coordinate the fest for two years, across participants, judges and exhibition logistics.",
         "Saw first-hand how much of the judging operation ran on manual effort, which became the problem my capstone project solved.",
         "Represented my school and club in football competitions across Maharashtra, volunteered for animal shelters ResQ and Pawga, and took part in MUNs.",
       ],
