@@ -42,7 +42,7 @@ window.PORTFOLIO = {
     username: "atharva240602",
     hideForks: true,
     hide: ["wadExam", "WADL"],          // repo names to leave out
-    pin: ["finsight"],                  // shown first, highlighted
+    pin: ["option-pricer", "finsight"],                  // shown first, highlighted
   },
 
   // CV viewer. The on-site CV is generated from this file.
@@ -245,6 +245,22 @@ window.PORTFOLIO = {
       project: "finsight",
     },
     {
+      date: "2026-12",
+      when: "Dec 2026",
+      kind: "project",
+      title: "Option Pricer",
+      org: "Derivatives pricing in C++ and WebAssembly",
+      mission: "Price it three ways, then check it against the market.",
+      points: [
+        "Built a C++17 library that prices European, American and Asian options with Black–Scholes, binomial trees and Monte Carlo, with Greeks and implied volatility, covered by 35 unit tests.",
+        "Parallelised the Monte Carlo engine to 227M paths a second on 16 threads, 11.8x faster than one, with antithetic and control variates to cut the error.",
+        "Tested it on real SPY option quotes. After adjusting for early exercise, call and put implied volatilities agreed within the bid–ask spread at all 30 strikes checked.",
+        "The same C++ runs in the browser through WebAssembly, with a tab that shows the working behind each price.",
+      ],
+      tags: ["C++17", "WebAssembly", "Monte Carlo", "Black–Scholes", "Derivatives"],
+      project: "option-pricer",
+    },
+    {
       date: "2027-08",
       when: "Fall 2027",
       kind: "next",
@@ -265,6 +281,16 @@ window.PORTFOLIO = {
      status: "live" | "building" | "archived"
      ------------------------------------------------------------------ */
   projects: [
+    {
+      id: "option-pricer",
+      title: "Option Pricer",
+      year: "2026",
+      featured: true,
+      status: "live",
+      blurb: "A C++ derivatives pricer that runs in your browser. Prices European, American and Asian options with Black–Scholes, binomial trees and Monte Carlo, and checks itself against real option quotes.",
+      stack: ["C++17", "WebAssembly", "JavaScript", "CMake", "GoogleTest"],
+      links: { github: "https://github.com/atharva240602/option-pricer", demo: "https://atharva240602.github.io/option-pricer/" },
+    },
     {
       id: "finsight",
       title: "FinSight",
@@ -326,8 +352,8 @@ window.PORTFOLIO = {
   skills: {
     "Cloud & Data": ["AWS Lambda", "S3", "Glue", "Athena", "SNS / SQS", "Snowflake", "Snowpipe", "Informatica"],
     "AI / ML": ["LLMs & RAG", "LangChain", "ChromaDB", "Transformers", "LSTM", "YOLOv8", "Time-series (ARIMA family)"],
-    "Engineering": ["Python", "Java", "SQL", "FastAPI", "Flask", "CI/CD", "Selenium", "HashiCorp Vault"],
-    "Finance": ["Mutual funds & FoFs", "SMA / UMA", "Money movement", "NAV & returns", "Regulatory data security"],
+    "Engineering": ["Python", "Java", "C++", "SQL", "FastAPI", "Flask", "CI/CD", "Selenium", "HashiCorp Vault"],
+    "Finance": ["Option pricing", "Mutual funds & FoFs", "SMA / UMA", "Money movement", "NAV & returns", "Regulatory data security"],
   },
 
   certifications: [
