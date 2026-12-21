@@ -32,3 +32,16 @@ Then open http://localhost:5510.
    git remote add origin https://github.com/<your-username>/<repo>.git; git push -u origin main
    ```
 3. Go to the repo's **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. The site goes live in about a minute.
+
+## Themes
+
+The site has a light (cream) and a dark (black) theme. The toggle in the header remembers the visitor's choice; first-time visitors get light. Colours are variables at the top of `styles.css`.
+
+## Checks
+
+GitHub Actions runs these on every push and pull request. They need Node 20+ and Chrome or Edge, nothing to install:
+
+```bash
+node tests/check-content.mjs   # data.js fields, dates and links; theme colours and contrast
+node tests/check-pages.mjs     # every page, both themes, three window sizes
+```

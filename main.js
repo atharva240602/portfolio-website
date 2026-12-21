@@ -8,15 +8,16 @@
   const app = $("#app");
 
   const KINDS = {
-    work:      { label: "Work",       color: "var(--gold)" },
-    education: { label: "Education",  color: "var(--violet)" },
-    project:   { label: "Project",    color: "var(--teal)" },
-    award:     { label: "Milestone",  color: "var(--rose)" },
-    life:      { label: "Leadership", color: "var(--blue)" },
-    next:      { label: "Next",       color: "var(--gold-2)" },
+    work:      { label: "Work" },
+    education: { label: "Education" },
+    project:   { label: "Project" },
+    award:     { label: "Milestone" },
+    life:      { label: "Leadership" },
+    next:      { label: "Next" },
   };
   const LINK_LABELS = { github: "Code", demo: "Live demo", writeup: "Write-up", paper: "Paper", video: "Video" };
-  const LANG_COLORS = { Python: "#3572A5", "Jupyter Notebook": "#DA5B0B", HTML: "#e34c26", JavaScript: "#f1e05a", TypeScript: "#3178c6", Java: "#b07219", CSS: "#563d7c", Shell: "#89e051", Go: "#00ADD8", "C++": "#f34b7d", C: "#555555", Other: "#5f687b" };
+  // Languages are told apart by shade, darkest first.
+  const shade = (i) => `color-mix(in srgb, var(--ink) ${[100, 60, 36, 20, 10][Math.min(i, 4)]}%, var(--bg))`;
 
   const ICON = {
     github: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
@@ -97,8 +98,8 @@
       <a href="#/journey" class="card navcard c-journey rise" ${r()}>
         <div class="card-head"><div><div class="label">Career timeline</div><h2 class="card-title" ${vt("t-journey")}>Journey</h2></div>${arrow}</div>
         <ul class="mini-tl">
-          ${nextT ? `<li style="--c:${KINDS.next.color}"><span class="w">${esc(nextT.when)}</span><span class="t">${esc(nextT.title)}</span></li>` : ""}
-          ${recent.map((t) => `<li style="--c:${(KINDS[t.kind] || KINDS.work).color}"><span class="w">${esc(t.when.split("—")[0].trim())}</span><span class="t">${esc(t.title)}</span></li>`).join("")}
+          ${nextT ? `<li><span class="w">${esc(nextT.when)}</span><span class="t">${esc(nextT.title)}</span></li>` : ""}
+          ${recent.map((t) => `<li><span class="w">${esc(t.when.split("—")[0].trim())}</span><span class="t">${esc(t.title)}</span></li>`).join("")}
         </ul>
         <p class="card-sub" style="margin-top:12px">${timeline.length} chapters, from 2020 to what's next.</p>
       </a>
@@ -186,7 +187,7 @@
         const proj = t.project && projById[t.project];
         const many = (t.points || []).length > 3;
         return `
-        <article class="tl-item ${t.kind === "next" ? "next" : ""}" data-kind="${esc(t.kind)}" style="--c:${k.color}">
+        <article class="tl-item ${t.kind === "next" ? "next" : ""}" data-kind="${esc(t.kind)}">
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-card">
             <div class="tl-meta"><span class="tl-when">${esc(t.when)}</span><span class="tl-kind">${k.label}</span></div>
@@ -291,15 +292,15 @@
           <div class="gh-stats"><div><b>${repos.length}</b><span>repos shown</span></div><div><b>${langs.filter(([l]) => l !== "Other").length}</b><span>languages</span></div></div>
           <a class="btn solid" href="${esc(user.url)}" target="_blank" rel="noopener">${ICON.github.replace("<svg", '<svg width="15" height="15"')} Open profile <span class="sl">↗</span></a>
         </div>
-        <div class="langbar">${langs.map(([l, n], i) => `<i style="width:${(n / total) * 100}%;background:${LANG_COLORS[l] || LANG_COLORS.Other};animation-delay:${i * 80}ms"></i>`).join("")}</div>
-        <div class="langkey">${langs.map(([l, n]) => `<span style="--lc:${LANG_COLORS[l] || LANG_COLORS.Other}">${esc(l)} · ${n}</span>`).join("")}</div>
+        <div class="langbar">${langs.map(([l, n], i) => `<i style="width:${(n / total) * 100}%;background:${shade(i)};animation-delay:${i * 80}ms"></i>`).join("")}</div>
+        <div class="langkey">${langs.map(([l, n], i) => `<span style="--lc:${shade(i)}">${esc(l)} · ${n}</span>`).join("")}</div>
       </div>
       <div class="repos" style="margin-top:14px">
         ${repos.map((r, i) => `
         <a class="card repo rise" style="--i:${i + 1}" href="${esc(r.url)}" target="_blank" rel="noopener">
           <div class="card-head"><div class="repo-name">${ICON.repo}<span>${esc(r.name)}</span>${r.pinned ? `<em class="pin">Pinned</em>` : ""}</div>${arrow}</div>
           <p>${esc(r.desc || (projById[r.name]?.blurb) || "No description yet.")}</p>
-          <div class="repo-meta">${r.language ? `<span class="lang" style="--lc:${LANG_COLORS[r.language] || LANG_COLORS.Other}">${esc(r.language)}</span>` : ""}<span>★ ${r.stars}</span><span>updated ${ago(r.pushed)}</span></div>
+          <div class="repo-meta">${r.language ? `<span class="lang" style="--lc:${shade(langs.findIndex(([l]) => l === r.language))}">${esc(r.language)}</span>` : ""}<span>★ ${r.stars}</span><span>updated ${ago(r.pushed)}</span></div>
         </a>`).join("")}
       </div>`;
     }).catch(() => {
@@ -399,12 +400,6 @@
   let ticking = false;
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
 
-  if (matchMedia("(pointer: fine)").matches) {
-    addEventListener("pointermove", (e) => {
-      const c = e.target.closest?.(".card"); if (!c) return;
-      const b = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - b.left + "px"); c.style.setProperty("--y", e.clientY - b.top + "px");
-    }, { passive: true });
-  }
   document.addEventListener("click", (e) => {
     const c = e.target.closest(".copy"); if (!c) return;
     navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = "copied ✓"; c.classList.add("ok"); setTimeout(() => { c.textContent = "copy"; c.classList.remove("ok"); }, 1800); });
