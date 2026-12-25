@@ -42,7 +42,7 @@ window.PORTFOLIO = {
     username: "atharva240602",
     hideForks: true,
     hide: ["wadExam", "WADL"],          // repo names to leave out
-    pin: ["option-pricer", "finsight"],                  // shown first, highlighted
+    pin: ["market-maker", "option-pricer", "finsight"],                  // shown first, highlighted
   },
 
   // CV viewer. The on-site CV is generated from this file.
@@ -261,6 +261,22 @@ window.PORTFOLIO = {
       project: "option-pricer",
     },
     {
+      date: "2026-12",
+      when: "Dec 2026",
+      kind: "project",
+      title: "Twoway: Market-Making Simulator",
+      org: "Market microstructure for Indian markets",
+      mission: "Quote both sides, then find out who you were trading with.",
+      points: [
+        "Built a C++17 exchange simulator with a price-time order book, informed and uninformed traders, and NSE tick sizes and charges. It runs in the browser through WebAssembly.",
+        "Splits every rupee of P&L into spread capture, adverse selection, inventory, closing cost and charges.",
+        "Tested four quoting strategies over 3,000 simulated days not used for tuning. On the mid-cap share, the flow-aware bot averaged ₹802 a day after charges, against ₹404 for inventory skew and a loss of ₹825 for a fixed spread.",
+        "Deployed on Cloudflare Workers with a D1 database. The server replays every ranked round to verify its score, and an options page analyses NSE option chains with my C++ pricer.",
+      ],
+      tags: ["C++17", "WebAssembly", "Market Microstructure", "React", "Cloudflare Workers"],
+      project: "twoway",
+    },
+    {
       date: "2027-08",
       when: "Fall 2027",
       kind: "next",
@@ -281,6 +297,16 @@ window.PORTFOLIO = {
      status: "live" | "building" | "archived"
      ------------------------------------------------------------------ */
   projects: [
+    {
+      id: "twoway",
+      title: "Twoway",
+      year: "2026",
+      featured: true,
+      status: "live",
+      blurb: "A market-making simulator for Indian markets. Quote against informed and uninformed traders for one simulated day, then see how much you earned from the spread and lost to adverse selection. Includes an NSE option chain analyser.",
+      stack: ["C++17", "WebAssembly", "React", "TypeScript", "Cloudflare Workers", "D1"],
+      links: { github: "https://github.com/atharva240602/market-maker", demo: "https://twoway.atharvanagare123.workers.dev" },
+    },
     {
       id: "option-pricer",
       title: "Option Pricer",
@@ -353,7 +379,7 @@ window.PORTFOLIO = {
     "Cloud & Data": ["AWS Lambda", "S3", "Glue", "Athena", "SNS / SQS", "Snowflake", "Snowpipe", "Informatica"],
     "AI / ML": ["LLMs & RAG", "LangChain", "ChromaDB", "Transformers", "LSTM", "YOLOv8", "Time-series (ARIMA family)"],
     "Engineering": ["Python", "Java", "C++", "SQL", "FastAPI", "Flask", "CI/CD", "Selenium", "HashiCorp Vault"],
-    "Finance": ["Option pricing", "Mutual funds & FoFs", "SMA / UMA", "Money movement", "NAV & returns", "Regulatory data security"],
+    "Finance": ["Option pricing", "Market making", "Mutual funds & FoFs", "SMA / UMA", "Money movement", "NAV & returns", "Regulatory data security"],
   },
 
   certifications: [
